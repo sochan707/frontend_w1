@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>edit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+</head>
+<body class="bg-gray-300">
+
+    <nav class="w-full text-black bg-gray-400">
+        <div class="flex justify-between items-center px-6 py-3">
+            <a href="../../index.html" class="left relative flex items-center gap-3">
+                <img class="w-10 h-auto" src="../../img/logo.png" alt="">
+                <h1 class="font-bold text-xl">Quiz App</h1>
+            </a>
+
+            <div class="right gap-3">
+                <a class="px-2 text-lg font-medium" href="../play/play.html">Play</a>
+                <a class="px-2 text-lg font-medium" href="./edit.html">Edit</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="z-10 flex justify-center items-center h-[calc(100vh-64px)]"> 
+        <div class="card p-5 w-full max-w-md">
+            <button onclick="addQuestion()" class="bg-purple-500 text-white rounded p-3 w-50 mb-5 hover:bg-purple-600 transition">
+                Add question
+            </button>
+
+            <div class="qCard bg-white rounded-lg flex justify-between items-center mt-3 p-3 shadow-sm">
+                <p class="question">QQQQQQQQQQQQ1</p>
+                <div class="flex justify-around items-center gap-3">
+                    <img class="edit w-6 hover:scale-110 transition" src="../../img/edit.svg" alt="">
+                    <img class="trashBtn w-6 hover:scale-110 transition" src="../../img/trash.png" alt=""> 
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="addQuestion" class="hidden fixed inset-0 z-20 bg-black bg-opacity-50 flex justify-center items-center h-screen">
+        <div class="bg-white rounded-md add_card w-full max-w-md">
+            <h2 class="bg-purple-500 rounded-t-md text-white p-3">Create new question</h2>
+
+            <div class="p-3">
+                <h3 class="font-semibold">Title</h3>
+                <input id="iTitle" type="text" class="w-full p-2 rounded border border-gray-300 mb-4" placeholder="Question title"/>
+                <h3 class="font-semibold">Answers</h3>
+                <input id="iAnswer1" type="text" class="w-full p-2 rounded border border-gray-300 mb-2" placeholder="Answer 1"/>
+                <input id="iAnswer2" type="text" class="w-full p-2 rounded border border-gray-300 mb-2" placeholder="Answer 2"/>
+                <input id="iAnswer3" type="text" class="w-full p-2 rounded border border-gray-300 mb-2" placeholder="Answer 3"/>
+                <input id="iAnswer4" type="text" class="w-full p-2 rounded border border-gray-300 mb-2" placeholder="Answer 4"/>
+            </div>
+
+            <div class="addQ_btn gap-3 mx-3 flex flex-column justify-end ">
+                <button onclick="btnCancel()" class="bg-purple-500 text-white rounded w-50 mb-5 px-5 py-2 hover:bg-purple-600 transition">Cancel</button>
+                <button onclick="btnCreate()" class="bg-purple-500 text-white rounded w-50 mb-5 px-5 py-2 hover:bg-purple-600 transition">Create</button>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="editQuestion" class="hidden fixed inset-0 z-20 bg-black bg-opacity-50 flex justify-center items-center h-screen">
+        <div class="bg-white rounded-md add_card w-full max-w-md">
+            <h2 class="bg-purple-500 rounded-t-md text-white p-3">Edit question</h2>
+
+            <div class="p-3">
+                <h3 class="font-semibold">Title</h3>
+                <input id="editTitle" type="text" class="w-full p-2 rounded border border-gray-300 mb-4" placeholder="Question title"/>
+                <h3 class="font-semibold">Answers</h3>
+                <input id="editA1" type="text" class="w-full p-2 rounded border border-gray-300 mb-2" value=""/>
+                <input id="editA2" type="text" class="w-full p-2 rounded border border-gray-300 mb-2" placeholder="Answer 2"/>
+                <input id="editA3" type="text" class="w-full p-2 rounded border border-gray-300 mb-2" placeholder="Answer 3"/>
+                <input id="editA4" type="text" class="w-full p-2 rounded border border-gray-300 mb-2" placeholder="Answer 4"/>
+            </div>
+
+            <div class="addQ_btn gap-3 mx-3 flex flex-column justify-end ">
+                <button onclick="btnCancel()" class="bg-purple-500 text-white rounded w-50 mb-5 px-5 py-2 hover:bg-purple-600 transition">Cancel</button>
+                <button onclick="btnEdit()" class="bg-purple-500 text-white rounded w-50 mb-5 px-5 py-2 hover:bg-purple-600 transition">Edit</button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="./edit.js"></script>
+</body>
+
+</html>
